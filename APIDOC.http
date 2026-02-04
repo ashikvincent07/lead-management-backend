@@ -33,7 +33,7 @@ Authorization: Basic user:user123
 
 # api call for retreive lead
 ###
-GET http://127.0.0.1:8000/lead/2/
+GET http://127.0.0.1:8000/lead/1/
 Accept: application/json
 Authorization: Basic user:user123
 

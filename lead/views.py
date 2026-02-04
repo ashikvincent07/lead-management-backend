@@ -26,12 +26,7 @@ class LeadCreateList(CreateAPIView, ListAPIView):
         return serializer.save(owner=self.request.user)
 
     def get_queryset(self):
-        qs = Lead.objects.filter(owner=self.request.user)
-
-        if not qs.exists():
-            raise Http404("No leads found for this user.")
-
-        return qs
+        return Lead.objects.filter(owner=self.request.user)
 
 
 class LeadRetrieveUpdateDeleteView(RetrieveUpdateDestroyAPIView):
@@ -41,13 +36,7 @@ class LeadRetrieveUpdateDeleteView(RetrieveUpdateDestroyAPIView):
 
     serializer_class = LeadSerializer
 
-    def get_object(self):
-        
-        obj = Lead.objects.get(lead_id=self.kwargs.get("pk"))
+    lookup_field = 'pk'
 
-        if obj.owner != self.request.user:
-
-            raise PermissionDenied("Permission required.")
-        
-        return obj
-
+    def get_queryset(self):
+        return Lead.objects.filter(owner=self.request.user)
