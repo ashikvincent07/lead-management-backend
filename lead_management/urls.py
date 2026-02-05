@@ -17,11 +17,12 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 
-from lead.views import UserSignUpView, LeadCreateList, LeadRetrieveUpdateDeleteView
+from lead.views import UserSignUpView, LeadCreateList, LeadRetrieveUpdateDeleteView, LeadSummaryView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('register/', UserSignUpView.as_view()),
     path('lead/', LeadCreateList.as_view()),
     path('lead/<int:pk>/', LeadRetrieveUpdateDeleteView.as_view()),
+    path('summary/', LeadSummaryView.as_view()),
 ]

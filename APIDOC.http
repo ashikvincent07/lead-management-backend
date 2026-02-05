@@ -40,20 +40,26 @@ Authorization: Basic user:user123
 
 # api call for update lead
 ###
-PUT http://127.0.0.1:8000/lead/2/
+PUT http://127.0.0.1:8000/lead/1/
 Content-Type: application/json
 Authorization: Basic user:user123
 
-{ 
-    "name": "Anjali Sharma",
-  "email": "anjali.nair@example.com",
-  "phone": "9447123456",
-  "source": "Referral",
-  "status": "New"
+{
+    "name": "Rahul Sharma",
+    "email": "rahul.v@example.com",
+    "phone": "9876543210",
+    "source": "Website",
+    "status": "Contacted"
 }
-
 
 # api call for delete lead
 ###
 DELETE http://127.0.0.1:8000/lead/5/
-Authorization: Basic user2:user123
+Authorization: Basic user:user123
+
+
+# api call for lead summary
+###
+GET http://127.0.0.1:8000/summary/
+Accept: application/json
+Authorization: Basic user:user123
